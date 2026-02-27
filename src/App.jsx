@@ -1,12 +1,14 @@
 import { BrowserRouter as Router, Routes, Route, NavLink } from 'react-router-dom'
 import LandingPage from './pages/LandingPage'
+import ProductPage from './pages/ProductPage'
 import FeaturesPage from './pages/FeaturesPage'
 import ContactPage from './pages/ContactPage'
 import './App.css'
 
 const navLinks = [
   { path: '/', label: 'Overview' },
-  { path: '/features', label: 'Product' },
+  { path: '/product', label: 'Product' },
+  { path: '/features', label: 'Features' },
   { path: '/contact', label: 'Launch' },
 ]
 
@@ -43,6 +45,7 @@ function App() {
         <main className="content-panel">
           <Routes>
             <Route path="/" element={<LandingPage />} />
+            <Route path="/product" element={<ProductPage />} />
             <Route path="/features" element={<FeaturesPage />} />
             <Route path="/contact" element={<ContactPage />} />
           </Routes>

@@ -231,6 +231,47 @@ button:hover {
   }
 }
 
+.feature-matrix {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .feature-matrix {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.feature-column {
+  padding: 1.75rem;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.feature-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.stack-card {
+  padding: 1rem 1.25rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stack-card h4 {
+  margin: 0 0 0.35rem;
+}
+
+.stack-card p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+}
+
 .info-card,
 .feature-card {
   padding: 1.5rem;

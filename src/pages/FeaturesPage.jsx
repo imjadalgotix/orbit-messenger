@@ -1,26 +1,53 @@
-const featureSets = [
+const featureColumns = [
   {
-    title: 'Structured messaging',
-    points: [
-      'Topic templates for launches, incidents, and retrospectives',
-      'Context-aware composer with slash actions',
-      'Inline polls, approvals, and lightweight rituals',
+    title: 'Flow-safe messaging',
+    features: [
+      {
+        headline: 'Threads without chaos',
+        detail: 'Nested replies, inline summaries, and auto-expiring pins keep every idea anchored to its context.',
+      },
+      {
+        headline: 'Pacing intelligence',
+        detail: 'Orbit learns when teams are online together and schedules nudges when they’ll actually land.',
+      },
+      {
+        headline: 'Calm notifications',
+        detail: 'Priority filters, digest drops, and follow reminders keep energy focused on critical signals.',
+      },
     ],
   },
   {
-    title: 'Signals that respect focus',
-    points: [
-      'Adaptive notification tiers per channel',
-      'Calendar-aware availability sharing',
-      'Focus profiles that auto-expire when you return',
+    title: 'Live collaboration layer',
+    features: [
+      {
+        headline: 'Drop-in huddles',
+        detail: 'Launch audio or video instantly out of any channel with shared canvases and quick reactions.',
+      },
+      {
+        headline: 'Moments recorder',
+        detail: 'Bookmark key statements and automatically package them into a recap for stakeholders.',
+      },
+      {
+        headline: 'Presence orchestration',
+        detail: 'Focus windows, office hours, and travel modes broadcast in subtle UI states—no pings required.',
+      },
     ],
   },
   {
-    title: 'Enterprise-ready from day one',
-    points: [
-      'Zero-trust sessions and regional data residency',
-      'Role-based identity with audit-ready trails',
-      'SSO, SCIM, and automated workspace provisioning',
+    title: 'Enterprise guardrails',
+    features: [
+      {
+        headline: 'Policy-aware workspaces',
+        detail: 'Apply retention, legal hold, and territory rules per workspace with one click.',
+      },
+      {
+        headline: 'Zero-trust by default',
+        detail: 'Hardware-backed sessions, phishing-resistant MFA, and granular session lifetimes.',
+      },
+      {
+        headline: 'Compliance copilots',
+        detail: 'Audit-ready exports, SOC2 dashboards, and automated DLP suggestions stitched into chat.',
+      },
     ],
   },
 ]
@@ -30,27 +57,29 @@ export default function FeaturesPage() {
     <div className="page">
       <section className="section-block">
         <div className="section-heading">
-          <p className="eyebrow">Feature guide</p>
-          <h2>Orbit adapts to every layer of collaboration</h2>
+          <p className="eyebrow">Feature suite</p>
+          <h2>Everything teams need to move fast without the noise</h2>
           <p>
-            From early-stage crews to global enterprises, the same product foundations scale gracefully. Pick the surface
-            you need, plug into your stack, and keep teams aligned.
+            Orbit blends modern messaging, ambient meetings, and enterprise-grade controls. Explore the core surfaces
+            that keep launches coordinated from concept to rollout.
           </p>
         </div>
       </section>
 
-      <section className="section-block feature-grid">
-        {featureSets.map((feature) => (
-          <article key={feature.title} className="feature-card">
+      <section className="section-block feature-matrix">
+        {featureColumns.map((column) => (
+          <article key={column.title} className="feature-column">
             <header>
-              <span className="chip subtle">Module</span>
-              <h3>{feature.title}</h3>
+              <span className="chip">{column.title}</span>
             </header>
-            <ul>
-              {feature.points.map((point) => (
-                <li key={point}>{point}</li>
+            <div className="feature-stack">
+              {column.features.map((feature) => (
+                <div key={feature.headline} className="stack-card">
+                  <h4>{feature.headline}</h4>
+                  <p>{feature.detail}</p>
+                </div>
               ))}
-            </ul>
+            </div>
           </article>
         ))}
       </section>
