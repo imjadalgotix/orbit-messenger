@@ -292,6 +292,42 @@ button:hover {
   }
 }
 
+.why-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.reasons-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 960px) {
+  .reasons-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.why-card {
+  padding: 1.5rem;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 30px rgba(2, 2, 10, 0.35);
+}
+
+.why-card strong {
+  display: block;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.why-card p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+}
+
 .form-card {
   padding: 2rem;
   border-radius: 24px;

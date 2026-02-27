@@ -22,6 +22,21 @@ const previewCards = [
   },
 ]
 
+const reasons = [
+  {
+    title: 'Purpose-built for velocity',
+    body: 'Orbit’s workspace primitives mirror how modern product orgs actually collaborate—threads, rituals, and handoffs baked in.',
+  },
+  {
+    title: 'Signals over noise',
+    body: 'Adaptive notification tiers, recap cards, and AI summaries keep attention where it matters instead of blasting every ping.',
+  },
+  {
+    title: 'Trust at enterprise scale',
+    body: 'Zero-trust sessions, regional data residency, and compliance copilots make security teams as confident as product leads.',
+  },
+]
+
 export default function LandingPage() {
   return (
     <div className="page">
@@ -87,6 +102,22 @@ export default function LandingPage() {
             <p>{card.description}</p>
           </article>
         ))}
+      </section>
+
+      <section className="section-block why-grid">
+        <div className="section-heading">
+          <p className="eyebrow">Why choose Orbit</p>
+          <h3>The calmest way to rally every launch</h3>
+          <p>Teams choose Orbit when they want a messenger that thinks about rituals, not just chat history.</p>
+        </div>
+        <div className="reasons-grid">
+          {reasons.map((reason) => (
+            <article key={reason.title} className="why-card">
+              <strong>{reason.title}</strong>
+              <p>{reason.body}</p>
+            </article>
+          ))}
+        </div>
       </section>
     </div>
   )
